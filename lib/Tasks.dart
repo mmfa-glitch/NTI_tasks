@@ -1,4 +1,6 @@
+import 'dart:ffi';
 import 'dart:io';
+import 'package:calc/calc.dart';
 
 class Tasks{
 
@@ -134,6 +136,145 @@ class Tasks{
   }
 
 
+  //////////////////////////////////////////////////////////////////////////////
+  //////////////////////////////////////////////////////////////////////////////
+  // Task II
+  /* I- Write a Program to print the Fibonacci series using loops. */
+  List<int> FibonacciEval(int n)
+  {
+    int currentSum = 0;
+    List<int> output = [0, 1];
+    for(int i =2; i<= n; i++)
+    {
+      currentSum = output[i-1] + output[i-2];
+      output.add(currentSum);
+    }
+    return output;
+  }
+  /* II- Write a Program to Calculate the Sum of Natural Numbers using loops. */
+  int NaturalNumbersSumEval(int n)
+  {
+    int i =0;
+    int sum =0;
+    while(i<=n)
+    {
+      sum+=i;
+      i++;
+    }
+    return sum;
+  }
+  /* III-Write a Program to Reverse a list. */
+  List<T> ReverseList<T>(List<T> input)
+  {
+    int len= input.length;
+    int i =0;
+    T tempValue;
+
+    if(input.length > 0)
+    {
+        while(i < len)
+        {
+          tempValue = input[len-1];
+          input[len-1] = input[i];
+          input[i] = tempValue;
+          i++;
+          len--;
+        }
+    }
+    return input;
+  }
+  /* IV-Write a program to Print Half half-pyramid pattern. */
+  void HalfPyramidBuild(int numberOfRows)
+  {
+    for(int i =0; i<=numberOfRows; i++)
+    {
+      for(int j =0; j <=i; j++)
+      {
+        stdout.write("* ");
+      }
+      print("");
+    }
+  }
+  /* V-Write a program to Print a full pyramid pattern. */
+  void PyramidBuild(int numberOfRows)
+  {
+    for(int i =0; i<=numberOfRows; i++)
+    {
+      for(int j =0; j <= 2*(numberOfRows-i); j++)
+      {
+        stdout.write(" ");
+      }
+      for(int j =0; j < (2*i)+1; j++)
+      {
+        stdout.write("* ");
+      }
+      print("");
+    }
+  }
+  /* VI-Write a program to Print a full pyramid pattern. */
+  void InvertedPyramidBuild(int numberOfRows)
+  {
+    for(int i =0; i<=numberOfRows; i++)
+    {
+      for(int j =0; j < (2*i)+1; j++)
+      {
+        stdout.write(" ");
+      }
+      for(int j =0; j < (2*(numberOfRows-i))+1; j++)
+      {
+        stdout.write("* ");
+      }
+      print("");
+    }
+  }
+  /* VII-Write a program to Print a full Diamond pattern. */
+  void DiamondDraw(int n){
+    PyramidBuild(n);
+    for(int i=0; i<=(2*n)+1; i++) stdout.write("* ");
+    print("");
+    InvertedPyramidBuild(n);
+  }
+  /* VIII-Write a program to Print a full Diamond pattern. */
+  void SandHourDraw(int n){
+    for(int i =0; i<n; i++)
+    {
+      for(int j =0; j < (2*i)+1; j++)
+      {
+        stdout.write(" ");
+      }
+      for(int j =0; j < (2*(n-i))+1; j++)
+      {
+        stdout.write("* ");
+      }
+      print("");
+    }
+    PyramidBuild(n);
+  }
+  /* IX-Write a Program to find the factorial of a given number. */
+  int FactorialOfN(int n)
+  {
+    if(n < 2) return 1;
+    return n * FactorialOfN(n-1);
+  }
+  /* X-Write a program to print Pascal’s triangle pattern. */
+  //nCr = nFac/rFac(n-r)Fac
+  void PascalTriangle(int nRows)
+  {
+    int iterator =1;
+    for(int i =0; i< nRows; i++)
+    {
+      for(int j =0; j <= 2*(nRows-1-i); j++)
+      {
+        stdout.write(" ");
+      }
+      for(int j =0; j<= i; j++)
+      {
+        stdout.write(" ${FactorialOfN(i)/(FactorialOfN(j)*FactorialOfN(i-j))}");
+        //stdout.write(" ${factorial(i)/(factorial(j)*factorial(i-j))}");
+      }
+      print("");
+    }
+  }
 }
 
 
